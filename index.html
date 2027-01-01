@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>auto54 — car search</title>
+<title>auto54 — car search and parts finder</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar"><div class="brand"><span class="mark">54</span><span>auto54</span></div><div class="status"><span class="dot"></span> Monitoring active</div></header>
 <main>
-<section class="hero"><div><p class="eyebrow">Smart car search</p><h1>Find your next car<br><span>near Berlin</span></h1><p class="lead">Save your search and receive new listings without checking every marketplace manually.</p></div><div class="hero-card"><div class="mini-label">Found today</div><strong>24</strong><span>new listings</span><div class="spark"></div></div></section>
-<section class="panel"><div class="panel-head"><h2>Search parameters</h2><button class="ghost" id="reset">Reset</button></div><div class="grid">
+<section class="hero"><div><p class="eyebrow">Open automotive toolkit</p><h1>Find cars and parts<br><span>wherever you are</span></h1><p class="lead">Search nearby listings and identify compatible replacement parts from a vehicle VIN. The interface is country-agnostic and ready for catalog integrations.</p></div><div class="hero-card"><div class="mini-label">Found today</div><strong>24</strong><span>new listings</span><div class="spark"></div></div></section>
+<section class="panel"><div class="panel-head"><h2>Search vehicles</h2><button class="ghost" id="reset">Reset</button></div><div class="grid">
 <label>Make / model<input id="model" value="Mitsubishi Lancer Cedia" placeholder="For example, Toyota Mark II"></label>
 <label>Maximum price<input id="price" type="number" value="600000" step="10000"></label>
 <label>Starting city<input id="city" value="Berlin"></label>
-<label>Road radius<select id="radius"><option>100 km</option><option selected>180 km</option><option>250 km</option></select></label>
+<label>Road radius<select id="radius"><option>100 km</option><option selected>180 km</option><option>250 km</select></label>
 </div><div class="chips"><button class="chip active">Petrol</button><button class="chip active">Japanese</button><button class="chip">Up to 3 owners</button><button class="chip">Still available</button></div><button class="primary" id="search">Show listings <span>→</span></button></section>
 <section class="results"><div class="results-head"><div><p class="eyebrow">Results</p><h2 id="resultTitle">Matching listings</h2></div><select id="sort"><option>Newest first</option><option>Lowest price first</option></select></div><div id="cards" class="cards"></div></section>
-</main><footer>auto54 · Open-source MVP · Berlin</footer><script src="app.js"></script>
+<section class="panel vin-panel"><div class="panel-head"><div><p class="eyebrow">Parts finder</p><h2>Find parts by VIN</h2></div><span class="badge">MVP module</span></div><p class="section-copy">Enter a 17-character VIN to identify the vehicle and prepare a compatible-parts search. Select the market where you want to buy.</p><div class="vin-grid"><label>Vehicle VIN<input id="vin" maxlength="17" placeholder="Example: WVGZZZ1JZXW000001" autocomplete="off"></label><label>Parts market<select id="market"><option>Germany</option><option>United States</option><option>Japan</option><option>United Kingdom</option><option>Any available country</option></select></label><label>Part category<select id="category"><option>All parts</option><option>Body parts</option><option>Engine and cooling</option><option>Brakes and suspension</option><option>Electrical</option><option>Interior</option></select></label></div><div class="vin-actions"><button class="primary" id="vinSearch">Identify vehicle and find parts <span>→</span></button><span id="vinStatus" class="helper">VIN checks run in your browser.</span></div><div id="vinResults" class="vin-results" hidden></div></section>
+</main><footer>auto54 · Open-source automotive toolkit · Berlin demo</footer><script src="app.js"></script>
 </body></html>

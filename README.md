@@ -1,14 +1,16 @@
 # auto54
 
-An open-source MVP for finding and monitoring car listings around an available city. The demo currently uses **Berlin** as the starting point.
+An open-source automotive toolkit for finding car listings and preparing parts searches by VIN. The interface is country-agnostic and the demo currently uses **Berlin** as its starting city.
 
 ## Features
 
 - Search by make and model
-- Maximum price filter
-- Starting city and road-radius filters
+- Maximum price, city and road-radius filters
 - Petrol, Japanese, owner-count and availability filters
 - Sort by newest or lowest price
+- VIN format validation in the browser
+- Basic WMI-based vehicle manufacturer recognition
+- Parts search workflow with market and category selection
 - Responsive layout for desktop and mobile
 
 ## Run locally
@@ -21,6 +23,8 @@ python3 -m http.server 8080
 
 Then open http://localhost:8080/auto54/
 
-## Status
+## Status and roadmap
 
-This is a user-interface MVP. Listing data in `app.js` is sample data. The next development stage is to connect permitted listing sources, server-side monitoring and notifications.
+This is a transparent user-interface MVP. Listing cards and parts results in `app.js` are sample data. The VIN module validates the 17-character format and recognizes a small WMI sample locally. It does not claim to decode every VIN or connect to live parts catalogs yet.
+
+Planned integrations include permitted vehicle-data APIs, regional parts catalogs, supplier links, stock and price comparison, server-side monitoring and notifications.
