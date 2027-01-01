@@ -1,5 +1,5 @@
 const listings=[
- {title:'Mitsubishi Lancer Cedia',meta:'2000 · 1.5 L · petrol · automatic\nBerlin · 57 km by road',price:'2 000 €',source:'Drom · 18 minutes ago',tag:'LANCER'},
+ {title:'Mitsubishi Lancer Cedia',meta:'2000 · 1.5 L · petrol · automatic\nBerlin · 57 km by road · chassis CS2A-3009578',price:'2 000 €',source:'Drom · primary chassis demo · 18 minutes ago',tag:'LANCER',primary:true},
  {title:'Toyota Corolla RunX',meta:'2002 · 1.5 L · petrol · automatic\nPotsdam · 28 km by road',price:'4 000 €',source:'Drom · 42 minutes ago',tag:'COROLLA'},
  {title:'Honda Civic Ferio',meta:'2001 · 1.5 L · petrol · automatic\nLeipzig · 35 km by road',price:'3 000 €',source:'Auto.ru · 1 hour ago',tag:'CIVIC'},
  {title:'BMW 320i',meta:'2004 · 2.0 L · petrol · automatic\nBerlin · 18 km by road',price:'4 500 €',source:'Mobile.de · 24 minutes ago',tag:'BMW'},
@@ -7,7 +7,7 @@ const listings=[
  {title:'Audi A4 Avant',meta:'2005 · 1.8 L · petrol · manual\nMunich · 22 km by road',price:'4 200 €',source:'AutoScout24 · 51 minutes ago',tag:'AUDI'}
 ];
 const cards=document.querySelector('#cards');
-function render(){cards.innerHTML=listings.map((x,i)=>`<article class="car" data-catalog="${i===0}"><div class="car-img">${x.tag}</div><div class="car-body"><h3>${x.title}</h3><div class="meta">${x.meta.replace('\n','<br>')}</div><div class="price">${x.price}</div><div class="source">${x.source}${i===0?' · Open catalog →':''}</div></div></article>`).join('')}
+function render(){cards.innerHTML=listings.map((x,i)=>`<article class="car" data-catalog="${i===0}"><div class="car-img">${x.tag}${x.primary?'<span class="primary-label">PRIMARY DEMO</span>':''}</div><div class="car-body"><h3>${x.title}</h3><div class="meta">${x.meta.replace('\n','<br>')}</div><div class="price">${x.price}</div><div class="source">${x.source}${i===0?' · Open catalog →':''}</div></div></article>`).join('')}
 render();
 document.querySelector('#search').onclick=()=>{const model=document.querySelector('#model').value||'cars';document.querySelector('#resultTitle').textContent=`Results for “${model}”`;document.querySelector('#search').textContent='Search updated ✓';setTimeout(()=>document.querySelector('#search').innerHTML='Show listings <span>→</span>',1500)};
 document.querySelector('#reset').onclick=()=>{document.querySelector('#model').value='Mitsubishi Lancer Cedia';document.querySelector('#price').value='5000';document.querySelector('#city').value='Berlin';document.querySelector('#radius').value='180 km';document.querySelector('#resultTitle').textContent='Matching listings'};
@@ -20,7 +20,7 @@ const lancerDemo=document.querySelector('#lancerDemo');
 const wmiMap={WVW:'Volkswagen',WVG:'Volkswagen',JHM:'Honda',JTD:'Toyota',JTDB:'Toyota',JMB:'Mitsubishi',JH4:'Acura',KMH:'Hyundai',KNA:'Kia',WDB:'Mercedes-Benz',WBA:'BMW','1HG':'Honda','1N4':'Nissan','2T1':'Toyota'};
 function normalizeVin(value){return value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17)}
 vinInput.addEventListener('input',()=>{vinInput.value=vinInput.value.toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);vinStatus.textContent=`${vinInput.value.length} characters`});
-lancerDemo.onclick=()=>{vinInput.value='CS2A-3009578';document.querySelector('#market').value='Germany';document.querySelector('#category').value='All parts';vinStatus.textContent='Lancer Cedia chassis number loaded';vinStatus.style.color='#64748b';document.querySelector('#vinSearch').click()};
+lancerDemo.onclick=()=>{vinInput.value='CS2A-3009578';document.querySelector('#market').value='Germany';document.querySelector('#category').value='All parts';vinStatus.textContent='Real Lancer Cedia chassis-number example loaded';vinStatus.style.color='#64748b';document.querySelector('#vinSearch').click()};
 document.querySelector('#vinSearch').onclick=()=>{
  const vin=vinInput.value.toUpperCase().replace(/[^A-Z0-9-]/g,''); vinInput.value=vin;
  const isChassis=/^CS2A-?\d{7}$/.test(vin);
