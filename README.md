@@ -16,6 +16,7 @@ An open-source automotive toolkit for finding car listings and preparing parts s
 - Clickable vehicle catalog demo with CS2A and CS5A detailed variants
 - Variant matrix for engine, transmission, drive, wheels, market and production status
 - Expandable vehicle systems with sample OEM part references
+- Popular German-market examples including BMW, Mercedes-Benz and Audi
 - Responsive layout for desktop and mobile
 
 ## Run locally
