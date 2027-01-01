@@ -34,3 +34,7 @@ Then open http://localhost:8080/auto54/
 This is a transparent user-interface MVP. Listing cards and parts results in `app.js` are sample data. The identification module accepts standard 17-character VINs and Japanese chassis/frame numbers such as CS2A-3009578. It does not claim to decode every identifier or connect to live parts catalogs yet. The Lancer Cedia demo uses CS2A-3009578 as a clearly labeled example chassis number for interface testing only. Listing prices are illustrative euro values for older vehicles.
 
 The catalog demo uses public reference entries for the Lancer Cedia CS2A and CS5A families. It is an interface demonstration, not a complete EPC. Planned integrations include permitted vehicle-data APIs, regional parts catalogs, supplier links, stock and price comparison, server-side monitoring and notifications.
+
+## Germany market search and comparison
+
+The planned Germany module is designed to combine listings from permitted public sources and licensed integrations, then compare vehicles by price, year, engine, power, gearbox, equipment and location. The test interface includes a BMW 318i versus BMW 320i comparison. It must use each source according to its terms, robots.txt, API or feed license and applicable German and European law. The current repository contains a clearly labeled local demo and does not scrape live websites yet.
