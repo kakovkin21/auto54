@@ -68,3 +68,6 @@ Open http://localhost:8080/ in a browser.
 6. Multilingual interface.
 
 **Status:** transparent UI MVP. No complete electronic parts catalog (EPC), exact VIN decoding, real-time monitoring or live listing integration is claimed. Catalog samples must not be used alone to order parts.
+## Illustrated parts catalog
+
+The primary Cedia chassis example opens the independent illustrated parts navigator. Eleven system groups, selectable component diagrams, name/OEM filtering, frame selection and OEM copying demonstrate the intended EPC workflow. The drawings are original simplified navigation illustrations, not factory exploded views; exact compatibility and missing OEM numbers require a licensed catalog integration. The representative CS5A vehicle photo (not the individual CS2A chassis) is by DY5W-sport, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mitsubishi_CS5A_Lancer-Cedia_1800_SE-R_0712.JPG), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); resized and converted to WebP under the same license.
