@@ -12,7 +12,7 @@ An open-source automotive toolkit for finding car listings and preparing parts s
 - Basic WMI-based vehicle manufacturer recognition
 - Parts search workflow with market and category selection
 - One-click Mitsubishi Lancer Cedia demo mode for testing the VIN flow
-- Amayama-style frame selector with CS2A, CS2V, CS2W, CS5A, CS5AR, CS5AZ, CS5W, CS6A, CT9A and CT9W
+- Independent frame selector with CS2A, CS2V, CS2W, CS5A, CS5AR, CS5AZ, CS5W, CS6A, CT9A and CT9W
 - Clickable vehicle catalog demo with CS2A and CS5A detailed variants
 - Variant matrix for engine, transmission, drive, wheels, market and production status
 - Expandable vehicle systems with sample OEM part references
