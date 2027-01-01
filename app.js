@@ -1,7 +1,10 @@
 const listings=[
  {title:'Mitsubishi Lancer Cedia',meta:'2000 · 1.5 L · petrol · automatic\nBerlin · 57 km by road',price:'2 000 €',source:'Drom · 18 minutes ago',tag:'LANCER'},
  {title:'Toyota Corolla RunX',meta:'2002 · 1.5 L · petrol · automatic\nPotsdam · 28 km by road',price:'4 000 €',source:'Drom · 42 minutes ago',tag:'COROLLA'},
- {title:'Honda Civic Ferio',meta:'2001 · 1.5 L · petrol · automatic\nLeipzig · 35 km by road',price:'3 000 €',source:'Auto.ru · 1 hour ago',tag:'CIVIC'}
+ {title:'Honda Civic Ferio',meta:'2001 · 1.5 L · petrol · automatic\nLeipzig · 35 km by road',price:'3 000 €',source:'Auto.ru · 1 hour ago',tag:'CIVIC'},
+ {title:'BMW 320i',meta:'2004 · 2.0 L · petrol · automatic\nBerlin · 18 km by road',price:'4 500 €',source:'Mobile.de · 24 minutes ago',tag:'BMW'},
+ {title:'Mercedes-Benz C180',meta:'2003 · 1.8 L · petrol · automatic\nHamburg · 31 km by road',price:'3 800 €',source:'Mobile.de · 35 minutes ago',tag:'MERCEDES'},
+ {title:'Audi A4 Avant',meta:'2005 · 1.8 L · petrol · manual\nMunich · 22 km by road',price:'4 200 €',source:'AutoScout24 · 51 minutes ago',tag:'AUDI'}
 ];
 const cards=document.querySelector('#cards');
 function render(){cards.innerHTML=listings.map((x,i)=>`<article class="car" data-catalog="${i===0}"><div class="car-img">${x.tag}</div><div class="car-body"><h3>${x.title}</h3><div class="meta">${x.meta.replace('\n','<br>')}</div><div class="price">${x.price}</div><div class="source">${x.source}${i===0?' · Open catalog →':''}</div></div></article>`).join('')}
