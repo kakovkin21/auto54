@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>auto54 — поиск автомобилей</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="mark">54</span><span>auto54</span></div><div class="status"><span class="dot"></span> Мониторинг активен</div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">Умный автопоиск</p><h1>Находи автомобиль<br><span>рядом с Новосибирском</span></h1><p class="lead">Сохраняй параметры поиска и получай новые объявления без ручной проверки каждой площадки.</p></div><div class="hero-card"><div class="mini-label">Найдено сегодня</div><strong>24</strong><span>новых объявления</span><div class="spark"></div></div></section>
+<section class="panel"><div class="panel-head"><h2>Параметры поиска</h2><button class="ghost" id="reset">Сбросить</button></div><div class="grid">
+<label>Марка/модель<input id="model" value="Mitsubishi Lancer Cedia" placeholder="Например, Toyota Mark II"></label>
+<label>Максимальная цена<input id="price" type="number" value="600000" step="10000"></label>
+<label>Город отправной точки<input id="city" value="Новосибирск"></label>
+<label>Радиус по дороге<select id="radius"><option>100 км</option><option selected>180 км</option><option>250 км</option></select></label>
+</div><div class="chips"><button class="chip active">Бензин</button><button class="chip active">Японские</button><button class="chip">До 3 владельцев</button><button class="chip">Не проданные</button></div><button class="primary" id="search">Показать объявления <span>→</span></button></section>
+<section class="results"><div class="results-head"><div><p class="eyebrow">Результаты</p><h2 id="resultTitle">Подходящие объявления</h2></div><select id="sort"><option>Сначала новые</option><option>Сначала дешевле</option></select></div><div id="cards" class="cards"></div></section>
+</main><footer>auto54 · MVP open-source проекта · Новосибирск</footer><script src="app.js"></script>
+</body></html>
