@@ -67,11 +67,11 @@ const germanySearch=document.querySelector('#germanySearch');
 const compareBmw=document.querySelector('#compareBmw');
 const germanyResults=document.querySelector('#germanyResults');
 const germanDemo=[
- {model:'BMW 318i',year:'2008',engine:'1,995 cc · 2.0 L petrol',power:'143 hp',gearbox:'6-speed manual',drive:'RWD',price:'4 990 €',source:'Mobile.de',url:'https://suchen.mobile.de/fahrzeuge/details.html?id=64571581362816&vip=1',thumb:'BMW 318i'},
- {model:'BMW 320i',year:'2009',engine:'2.0 L petrol',power:'170 hp',gearbox:'6-speed manual',drive:'RWD',price:'10 900 €',source:'Kleinanzeigen',url:'https://www.kleinanzeigen.de/s-anzeige/bmw-320-3-limousine-320i/3604129874-216-7613',thumb:'BMW 320i'}
+ {model:'BMW 318i',year:'2008',engine:'1,995 cc · 2.0 L petrol',power:'143 hp',gearbox:'6-speed manual',drive:'RWD',price:'4 990 €',source:'Mobile.de',url:'https://suchen.mobile.de/fahrzeuge/details.html?id=64571581362816&vip=1',thumb:'BMW 318i',image:'assets/bmw318.webp'},
+ {model:'BMW 320i',year:'2009',engine:'2.0 L petrol',power:'170 hp',gearbox:'6-speed manual',drive:'RWD',price:'10 900 €',source:'Kleinanzeigen',url:'https://www.kleinanzeigen.de/s-anzeige/bmw-320-3-limousine-320i/3604129874-216-7613',thumb:'BMW 320i',image:'assets/bmw320.webp'}
 ];
 function showGermanComparison(){
- const listingHtml=germanDemo.map(x=>'<article><a class="listing-thumb" href="'+x.url+'" target="_blank" rel="noopener"><span>'+x.thumb+'</span><small>Open listing ↗</small></a><strong>'+x.model+'</strong><span>'+x.year+' · '+x.engine+' · '+x.power+'</span><b>'+x.price+'</b><small>'+x.source+' · real German listing</small></article>').join('');
+ const listingHtml=germanDemo.map(x=>'<article><a class="listing-thumb" href="'+x.url+'" target="_blank" rel="noopener"><img src="'+x.image+'" alt="'+x.thumb+'"><span>'+x.thumb+'</span><small>Open listing ↗</small></a><strong>'+x.model+'</strong><span>'+x.year+' · '+x.engine+' · '+x.power+'</span><b>'+x.price+'</b><small>'+x.source+' · real German listing</small></article>').join('');
  germanyResults.hidden=false;
  germanyResults.innerHTML='<div class="compare-head"><div><span class="summary-label">GERMANY MARKET DEMO</span><strong>BMW 318i vs BMW 320i</strong><span>Sample comparison prepared from permitted-source placeholders.</span></div><span class="verified">Comparison ready</span></div><div class="compare-table"><div class="compare-row head"><span>Specification</span><span>BMW 318i</span><span>BMW 320i</span></div><div class="compare-row"><span>Engine</span><span>2.0 L petrol</span><span>2.2 L petrol</span></div><div class="compare-row"><span>Power</span><span>143 hp</span><span>170 hp</span></div><div class="compare-row"><span>Gearbox</span><span>6-speed manual</span><span>6-speed manual</span></div><div class="compare-row"><span>Drive</span><span>Rear-wheel drive</span><span>Rear-wheel drive</span></div></div><div class="listing-mini">'+listingHtml+'</div>';
 }
