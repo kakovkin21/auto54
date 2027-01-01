@@ -1,6 +1,6 @@
 # auto54
 
-An open-source automotive toolkit for finding car listings and preparing parts searches by VIN. The interface is country-agnostic and the demo currently uses **Berlin** as its starting city.
+An open-source automotive toolkit for finding car listings and preparing parts searches by VIN. The interface is country-agnostic and the demo currently uses **Berlin, Germany** as its starting city.
 
 ## Features
 
@@ -30,6 +30,6 @@ Then open http://localhost:8080/auto54/
 
 ## Status and roadmap
 
-This is a transparent user-interface MVP. Listing cards and parts results in `app.js` are sample data. The VIN module validates the 17-character format and recognizes a small WMI sample locally. It does not claim to decode every VIN or connect to live parts catalogs yet. The Lancer Cedia demo uses a clearly labeled synthetic VIN for interface testing only.
+This is a transparent user-interface MVP. Listing cards and parts results in `app.js` are sample data. The VIN module validates the 17-character format and recognizes a small WMI sample locally. It does not claim to decode every VIN or connect to live parts catalogs yet. The Lancer Cedia demo uses a clearly labeled example VIN for interface testing only. Listing prices are illustrative euro values for older vehicles.
 
-The catalog demo is based on publicly available reference entries for the Lancer Cedia CS2A and CS5A families. It is an interface demonstration, not a complete EPC. Planned integrations include permitted vehicle-data APIs, regional parts catalogs, supplier links, stock and price comparison, server-side monitoring and notifications.
+The catalog demo uses public reference entries for the Lancer Cedia CS2A and CS5A families. It is an interface demonstration, not a complete EPC. Planned integrations include permitted vehicle-data APIs, regional parts catalogs, supplier links, stock and price comparison, server-side monitoring and notifications.
