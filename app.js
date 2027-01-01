@@ -13,9 +13,11 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.classList.toggle('
 const vinInput=document.querySelector('#vin');
 const vinResults=document.querySelector('#vinResults');
 const vinStatus=document.querySelector('#vinStatus');
-const wmiMap={WVW:'Volkswagen',WVG:'Volkswagen',JHM:'Honda',JTD:'Toyota',JTDB:'Toyota',JH4:'Acura',KMH:'Hyundai',KNA:'Kia',WDB:'Mercedes-Benz',WBA:'BMW','1HG':'Honda','1N4':'Nissan','2T1':'Toyota'};
+const lancerDemo=document.querySelector('#lancerDemo');
+const wmiMap={WVW:'Volkswagen',WVG:'Volkswagen',JHM:'Honda',JTD:'Toyota',JTDB:'Toyota',JMB:'Mitsubishi',JH4:'Acura',KMH:'Hyundai',KNA:'Kia',WDB:'Mercedes-Benz',WBA:'BMW','1HG':'Honda','1N4':'Nissan','2T1':'Toyota'};
 function normalizeVin(value){return value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17)}
 vinInput.addEventListener('input',()=>{vinInput.value=normalizeVin(vinInput.value);vinStatus.textContent=`${vinInput.value.length}/17 characters`});
+lancerDemo.onclick=()=>{vinInput.value='JMBXDM54CEDA00001';document.querySelector('#market').value='Germany';document.querySelector('#category').value='All parts';vinStatus.textContent='Demo VIN loaded · synthetic example';vinStatus.style.color='#64748b';document.querySelector('#vinSearch').click()};
 document.querySelector('#vinSearch').onclick=()=>{
  const vin=normalizeVin(vinInput.value); vinInput.value=vin;
  if(vin.length!==17){vinStatus.textContent='Enter a valid 17-character VIN';vinStatus.style.color='#c2410c';vinResults.hidden=true;return}

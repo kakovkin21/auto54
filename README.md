@@ -11,6 +11,7 @@ An open-source automotive toolkit for finding car listings and preparing parts s
 - VIN format validation in the browser
 - Basic WMI-based vehicle manufacturer recognition
 - Parts search workflow with market and category selection
+- One-click Mitsubishi Lancer Cedia demo mode for testing the VIN flow
 - Responsive layout for desktop and mobile
 
 ## Run locally
@@ -25,6 +26,6 @@ Then open http://localhost:8080/auto54/
 
 ## Status and roadmap
 
-This is a transparent user-interface MVP. Listing cards and parts results in `app.js` are sample data. The VIN module validates the 17-character format and recognizes a small WMI sample locally. It does not claim to decode every VIN or connect to live parts catalogs yet.
+This is a transparent user-interface MVP. Listing cards and parts results in `app.js` are sample data. The VIN module validates the 17-character format and recognizes a small WMI sample locally. It does not claim to decode every VIN or connect to live parts catalogs yet. The Lancer Cedia demo uses a clearly labeled synthetic VIN for interface testing only.
 
 Planned integrations include permitted vehicle-data APIs, regional parts catalogs, supplier links, stock and price comparison, server-side monitoring and notifications.
