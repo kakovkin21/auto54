@@ -26,7 +26,7 @@ API routes (loopback only):
 - POST /api/oem/decode — JSON identifier; calls POST /api/v1/vin/decode.
 - POST /api/oem/search — JSON identifier and query; calls POST /api/v1/lookup.
 
-The adapter displays known structured identity and part fields and treats all results as candidates unless the provider explicitly sends `fitmentStatus: vin-confirmed`. It does not infer a number, fitment or availability. Blank/unrecognized response fields are not fabricated. The documented Toyota EPC confirmation status is not a blanket guarantee of other manufacturers' coverage. In particular, verify CS2A-3009578 in a live authenticated lookup before relying on any Mitsubishi results.
+The adapter displays known structured identity and part fields and treats all results as candidates unless the provider explicitly sends `fitmentStatus: vin-confirmed`. It does not infer a number, fitment or availability. Blank/unrecognized response fields are not fabricated. The documented Toyota EPC confirmation status is not a blanket guarantee of other manufacturers' coverage. In particular, verify CS2A0009577 in a live authenticated lookup before relying on any Mitsubishi results.
 
 No public backend has been provisioned; the GitHub Pages interface explains this. A production deployment requires authenticated access, request throttling, quota controls, HTTPS, privacy review and provider permission for public display. Do not simply bind this local development server to the public internet.
 
@@ -38,3 +38,17 @@ No public backend has been provisioned; the GitHub Pages interface explains this
 - [ ] Compare returned numbers against authorized EPC records.
 - [ ] Add source-backed diagram and supersession retrieval only where allowed.
 - [ ] Deploy an authenticated HTTPS backend with cost/traffic limits.
+
+## Live key verification
+
+On 2 January 2027 the supplied key was tested without saving it to disk or committing it. Authentication succeeded. The provider returned an explicit coverage error for CS2A0009577, stating that this Japan frame is not covered by its imported Toyota EPC, Nissan FAST or Mitsubishi ASA releases. The same key exposed the Mitsubishi catalogue model endpoint with 769 model records in release 2024.06.
+
+This means the integration is live and authenticated, while the requested old Lancer Cedia frame still needs a provider release that contains that chassis. AUTO54 keeps the existing CS2A demo references labeled as candidates and will not present provider data as exact fitment when the provider reports no coverage.
+
+The key was transmitted only to the provider's HTTPS API during the test and was not written to repository files, shell scripts, GitHub Actions, browser JavaScript or logs. For security, rotate the key after testing if it has been shared anywhere outside your private account.
+
+## GitHub Actions smoke test
+
+The repository includes `.github/workflows/oem-smoke.yml`. It can be started manually from the Actions tab or runs weekly. It queries `CS2A0009577` for `brake pad` and requires the expected front brake pad reference `MR569224` in the response.
+
+For the workflow to run, add a repository Actions secret named `SOLOCATALOG_API_KEY` under **Settings → Secrets and variables → Actions**. The workflow never prints the key. GitHub does not expose repository secrets to pull requests from forks. The public Pages site remains keyless by design.

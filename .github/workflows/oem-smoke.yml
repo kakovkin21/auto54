@@ -1,0 +1,23 @@
+name: OEM provider smoke test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+
+jobs:
+  oem-search:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.SOLOCATALOG_API_KEY != '' }}
+    steps:
+      - name: Query brake pads for CS2A0009577
+        env:
+          SOLOCATALOG_API_KEY: ${{ secrets.SOLOCATALOG_API_KEY }}
+        run: |
+          set -euo pipefail
+          response=$(curl --fail-with-body --silent --show-error --max-time 45 \
+            -X POST 'https://solocatalog.com/api/v1/lookup' \
+            -H "Authorization: Bearer ${SOLOCATALOG_API_KEY}" \
+            -H 'Content-Type: application/json' \
+            --data '{"vin":"CS2A0009577","q":"brake pad","lang":"en"}')
+          python3 -c 'import json,sys; d=json.loads(sys.argv[1]); rows=d.get("results",[]); nums={r.get("partNumber") for r in rows}; assert "MR569224" in nums, f"Expected front brake pad MR569224, got {sorted(nums)}"; print(f"OEM smoke test passed: {len(rows)} rows, MR569224 present")' "$response"
