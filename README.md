@@ -15,7 +15,7 @@ AUTO54 is an early-stage open-source project, not a reseller or an affiliated ca
 | Field | Example |
 |---|---|
 | Model | Mitsubishi Lancer Cedia |
-| Identifier | `CS2A-3009578` |
+| Identifier | `CS2A0009577` |
 | Identifier type | Japanese chassis / frame number (not a 17-character VIN) |
 | Vehicle market | Japan · right-hand drive |
 | Frame family | CS2A |
@@ -76,7 +76,7 @@ AUTO54 also aims to identify compatible OE replacements, supersessions and donor
 
 ## Licensed OEM integration (local backend)
 
-The optional Node.js backend implements the documented SoloCatalog VIN/FRAME and vehicle-specific parts-search API. It requires a separately obtained provider key and authorized access; the public static site does not contain a secret or a licensed database. Live authenticated validation and public backend deployment are pending. See [setup and acceptance checklist](docs/oem-integration.md).
+The optional Node.js backend implements the documented SoloCatalog VIN/FRAME and vehicle-specific parts-search API. It requires a separately obtained provider key and authorized access; the public static site does not contain a secret or a licensed database. The backend was live-tested with a supplied key. Authentication succeeded, but the provider explicitly reports that the demo frame CS2A0009577 is outside its imported Toyota EPC, Nissan FAST and Mitsubishi ASA releases. Public backend deployment is still pending. See [setup and acceptance checklist](docs/oem-integration.md).
 
 ## Run locally
 

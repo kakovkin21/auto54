@@ -3,7 +3,7 @@
 const BASE='https://solocatalog.com/api/v1';
 export function identifier(value) {
  const id=String(value??'').trim().toUpperCase().replace(/\s+/g,'');
- if(/^[A-HJ-NPR-Z0-9]{17}$/.test(id)||/^[A-Z0-9]{3,8}-\d{5,8}$/.test(id))return id;
+ if(/^[A-HJ-NPR-Z0-9]{17}$/.test(id)||/^[A-Z0-9]{3,8}-?\d{5,8}$/.test(id))return id;
  throw new Error('Enter a full 17-character VIN or FRAME with a hyphen and serial.');
 }
 export function keyword(value) {

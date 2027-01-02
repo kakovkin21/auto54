@@ -1,5 +1,5 @@
 const listings=[
- {title:'Mitsubishi Lancer Cedia',meta:'2000 · 1.5 L · petrol · automatic\nBerlin · 57 km by road · chassis CS2A-3009578',price:'2 000 €',source:'Illustrative listing · primary chassis demo',tag:'LANCER',primary:true},
+ {title:'Mitsubishi Lancer Cedia',meta:'2000 · 1.5 L · petrol · automatic\nBerlin · 57 km by road · chassis CS2A0009577',price:'2 000 €',source:'Illustrative listing · primary chassis demo',tag:'LANCER',primary:true},
  {title:'Toyota Corolla RunX',meta:'2002 · 1.5 L · petrol · automatic\nPotsdam · 28 km by road',price:'4 000 €',source:'Illustrative listing',tag:'COROLLA'},
  {title:'Honda Civic Ferio',meta:'2001 · 1.5 L · petrol · automatic\nLeipzig · 35 km by road',price:'3 000 €',source:'Illustrative listing',tag:'CIVIC'},
  {title:'BMW 320i',meta:'2004 · 2.0 L · petrol · automatic\nBerlin · 18 km by road',price:'4 500 €',source:'Illustrative listing',tag:'BMW'},
@@ -22,13 +22,13 @@ const lancerDemo=document.querySelector('#lancerDemo');
 const wmiMap={WVW:'Volkswagen',WVG:'Volkswagen',JHM:'Honda',JTD:'Toyota',JTDB:'Toyota',JMB:'Mitsubishi',JH4:'Acura',KMH:'Hyundai',KNA:'Kia',WDB:'Mercedes-Benz',WBA:'BMW','1HG':'Honda','1N4':'Nissan','2T1':'Toyota'};
 function normalizeVin(value){return value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17)}
 vinInput.addEventListener('input',()=>{vinInput.value=vinInput.value.toUpperCase();vinStatus.textContent=`${vinInput.value.length} characters`});
-lancerDemo.onclick=()=>{vinInput.value='CS2A-3009578';document.querySelector('#market').value='Japan';document.querySelector('#category').value='All parts';vinStatus.textContent='Real Lancer Cedia chassis-number example loaded';vinStatus.style.color='#64748b';document.querySelector('#vinSearch').click()};
+lancerDemo.onclick=()=>{vinInput.value='CS2A0009577';document.querySelector('#market').value='Japan';document.querySelector('#category').value='All parts';vinStatus.textContent='Real Lancer Cedia chassis-number example loaded';vinStatus.style.color='#64748b';document.querySelector('#vinSearch').click()};
 document.querySelector('#vinSearch').onclick=()=>{
  const vin=vinInput.value.toUpperCase().replace(/[^A-Z0-9-]/g,''); vinInput.value=vin;
  const isChassis=/^[A-Z0-9]{3,8}-?\d{6,8}$/.test(vin) && !/^[A-HJ-NPR-Z0-9]{17}$/.test(vin);
  const normalized=vin.replace(/-/g,''); const exactCedia=normalized==='CS2A3009578'; const knownFrame=isChassis?Object.keys(frameData).find(code=>normalized.startsWith(code) && /^\d{6,8}$/.test(normalized.slice(code.length))):null;
  const isVin=/^[A-HJ-NPR-Z0-9]{17}$/.test(vin);
- if(!isChassis && !isVin){vinStatus.textContent='Enter a valid VIN or chassis number such as CS2A-3009578';vinStatus.style.color='#c2410c';vinResults.hidden=true;return}
+ if(!isChassis && !isVin){vinStatus.textContent='Enter a valid VIN or chassis number such as CS2A0009577';vinStatus.style.color='#c2410c';vinResults.hidden=true;return}
  const make=knownFrame?'Mitsubishi Lancer family':isChassis?'Japanese chassis / frame number':(wmiMap[vin.slice(0,3)]||'Vehicle manufacturer unknown'); const market=document.querySelector('#market').value; const category=document.querySelector('#category').value;
  vinStatus.textContent=exactCedia?'Real chassis example · CS2A family match':knownFrame?'Recognized frame family · exact vehicle unverified':isChassis?'Chassis format accepted · identification unavailable':'VIN format accepted · full decoding unavailable';vinStatus.style.color='#16834b';vinResults.hidden=false;
  const parts=knownFrame?[['Front brake pads','Example group · verify exact fitment','Not priced'],['Cabin air filter','Example group · verify exact fitment','Not priced'],['Front suspension arm','Example group · verify exact fitment','Not priced']]:[];

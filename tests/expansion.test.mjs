@@ -27,17 +27,17 @@ test('provider sends authenticated POST to documented routes, preserves unknown 
   calls.push({url,options});
   return new Response(JSON.stringify(url.endsWith('/lookup')?{parts:[{partNumber:'TEST-001',name:'Fixture filter',fitmentStatus:'vin-confirmed'},{partNumber:'TEST-002',name:'Fixture gasket'}]}:{manufacturer:'Fixture',model:'Example',engine:'Example engine'}),{headers:{'X-Search-Remaining':'99'}});
  }});
- const decoded=await provider.decode('CS2A-3009578');assert.equal(decoded.vehicle.model,'Example');
- const result=await provider.search('CS2A-3009578','oil filter');assert.equal(result.parts[0].status,'vin-confirmed');assert.equal(result.parts[1].status,'catalogue-candidate');
+ const decoded=await provider.decode('CS2A0009577');assert.equal(decoded.vehicle.model,'Example');
+ const result=await provider.search('CS2A0009577','oil filter');assert.equal(result.parts[0].status,'vin-confirmed');assert.equal(result.parts[1].status,'catalogue-candidate');
  assert.equal(calls[0].url,'https://solocatalog.com/api/v1/vin/decode');assert.equal(calls[1].url,'https://solocatalog.com/api/v1/lookup');
- assert.deepEqual(JSON.parse(calls[1].options.body),{vin:'CS2A-3009578',q:'oil filter',lang:'en'});
+ assert.deepEqual(JSON.parse(calls[1].options.body),{vin:'CS2A0009577',q:'oil filter',lang:'en'});
  assert.equal(calls[1].options.headers.Authorization,'Bearer fixture-not-a-real-key');
  assert.equal(result.remaining,'99');
 });
 test('no credentials or provider quota produces explicit failure, not fake data',async()=>{
- await assert.rejects(createProvider().decode('CS2A-3009578'),e=>e.status===503);
+ await assert.rejects(createProvider().decode('CS2A0009577'),e=>e.status===503);
  const p=createProvider({key:'fixture',fetchImpl:async()=>new Response('{}',{status:402})});
- await assert.rejects(p.search('CS2A-3009578','oil filter'),e=>e.status===402);
+ await assert.rejects(p.search('CS2A0009577','oil filter'),e=>e.status===402);
  assert.deepEqual(normalizeParts({error:'none',vehicle:{name:'Example'}}),[]);
 });
 test('nested replacements are not interpreted as independent confirmed parts',()=>{

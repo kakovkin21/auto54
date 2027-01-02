@@ -18,9 +18,9 @@
       catalog.hidden=false;showFrame(result.frame);
       const lookup={'Engine and cooling':'engine','Brakes and suspension':'brakes','Electrical':'electrical','Body parts':'body','Interior':'body'};
       showParts(lookup[$('#category').value]||'front');
-      output.innerHTML='<div class="identified-banner"><b>'+(result.id.replace('-','')==='CS2A3009578'?'Mitsubishi Lancer Cedia':'Mitsubishi Lancer family')+' · '+esc(result.frame)+'</b><span>Catalog family matched · exact grade unverified</span><button type="button" class="demo-button" id="viewIdentifiedCatalog">View parts catalog ↓</button></div>'+sourceLinks('Mitsubishi')+'<p class="research-links">'+link('https://www.mitsubishi-motors.co.jp/support/recall/information/index4.html','Mitsubishi Japan chassis-number guidance')+'</p>';
+      output.innerHTML='<div class="identified-banner"><b>'+(result.id.replace('-','')==='CS2A0009577'?'Mitsubishi Lancer Cedia':'Mitsubishi Lancer family')+' · '+esc(result.frame)+'</b><span>Catalog family matched · exact grade unverified</span><button type="button" class="demo-button" id="viewIdentifiedCatalog">View parts catalog ↓</button></div>'+sourceLinks('Mitsubishi')+'<p class="research-links">'+link('https://www.mitsubishi-motors.co.jp/support/recall/information/index4.html','Mitsubishi Japan chassis-number guidance')+'</p>';
       $('#viewIdentifiedCatalog').onclick=()=>catalog.scrollIntoView({behavior:'smooth',block:'start'});
-      setStatus(result.id.replace('-','')==='CS2A3009578'?'Real chassis example · CS2A family match':'Recognized frame family · exact vehicle unverified');
+      setStatus(result.id.replace('-','')==='CS2A0009577'?'Real chassis example · CS2A family match':'Recognized frame family · exact vehicle unverified');
       return;
     }
     catalog.hidden=true;
@@ -55,7 +55,7 @@
   }
   form.onclick=()=>{
     cancel();const result=VI.parse(input.value,Object.keys(frameData));input.value=result.id;
-    if(result.type==='invalid'){catalog.hidden=true;output.hidden=true;setStatus('Enter a valid VIN or known frame code, or a chassis like CS2A-3009578',true);return}
+    if(result.type==='invalid'){catalog.hidden=true;output.hidden=true;setStatus('Enter a valid VIN or known frame code, or a chassis like CS2A0009577',true);return}
     output.hidden=false;
     if(result.type==='frame')renderFrame(result);else renderVin(result);
   };
