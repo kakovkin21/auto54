@@ -5,8 +5,8 @@ The MIT license covers original AUTO54 software and documentation, not third-par
 | Asset | Source and status |
 |---|---|
 | `assets/cedia.webp` | Representative Mitsubishi Lancer Cedia CS5A photograph by DY5W-sport, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mitsubishi_CS5A_Lancer-Cedia_1800_SE-R_0712.JPG). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); resized and converted to WebP. This photograph is not of the individual chassis in the demo. |
-| `assets/bmw318.webp` | Photograph from the linked [Mobile.de listing](https://suchen.mobile.de/fahrzeuge/details.html?id=64571581362816&vip=1). Rights remain with the applicable copyright holder; permission to redistribute has not been verified. Not under MIT. |
-| `assets/bmw320.webp` | Photograph from the linked [Kleinanzeigen listing](https://www.kleinanzeigen.de/s-anzeige/bmw-320-3-limousine-320i/3604129874-216-7613). Rights remain with the applicable copyright holder; permission to redistribute has not been verified. Not under MIT. |
+| `assets/bmw318.jpg` | Representative BMW 318i photo by nakhon100, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BMW_318i_(3133725159).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Not the individual listing car. |
+| `assets/bmw320.jpg` | Representative BMW 320i E90 photo by M 93, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BMW_320i_(E90)_Facelift_front_20100410.jpg), redistribution permitted with attribution as stated on source page. Not the individual listing car. |
 
 Third-party listing photographs must not be redistributed under the project's software license. Obtain permission or use appropriately licensed replacement images before redistributing them.
 

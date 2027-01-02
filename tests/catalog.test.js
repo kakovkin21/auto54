@@ -84,8 +84,8 @@ test('German comparison retains both listing links and local image references', 
   assert.match(result, /BMW 320i/);
   assert.match(result, /https:\/\/suchen\.mobile\.de/);
   assert.match(result, /https:\/\/www\.kleinanzeigen\.de/);
-  assert.match(result, /assets\/bmw318\.webp/);
-  assert.match(result, /assets\/bmw320\.webp/);
+  assert.match(result, /assets\/bmw318\.jpg/);
+  assert.match(result, /assets\/bmw320\.jpg/);
 });
 
 

@@ -48,14 +48,14 @@ Both cars have reported repair history and modifications; individual measured po
 
 ## Germany market demonstration
 
-A model-comparison interface for German listings. The images below are local repository assets linked to the previously selected listing references.
+A model-comparison interface for German listings. The photographs below represent the models, not the individual vehicles in the linked listings.
 
 | BMW 318i · €4,990 | BMW 320i · €10,900 |
 | :---: | :---: |
-| [![BMW 318i](assets/bmw318.webp)](https://suchen.mobile.de/fahrzeuge/details.html?id=64571581362816&vip=1) | [![BMW 320i](assets/bmw320.webp)](https://www.kleinanzeigen.de/s-anzeige/bmw-320-3-limousine-320i/3604129874-216-7613) |
+| [![BMW 318i](assets/bmw318.jpg)](https://suchen.mobile.de/fahrzeuge/details.html?id=64571581362816&vip=1) | [![BMW 320i](assets/bmw320.jpg)](https://www.kleinanzeigen.de/s-anzeige/bmw-320-3-limousine-320i/3604129874-216-7613) |
 | [Mobile.de listing](https://suchen.mobile.de/fahrzeuge/details.html?id=64571581362816&vip=1) | [Kleinanzeigen listing](https://www.kleinanzeigen.de/s-anzeige/bmw-320-3-limousine-320i/3604129874-216-7613) |
 
-Listing availability, prices and specifications may change or the original pages may be removed. The demonstration is not a live feed. Third-party listing photographs remain subject to the original rights holders' terms; these are the two existing example assets.
+Listing availability, prices and specifications may change or the original pages may be removed. The demonstration is not a live feed. Photo credits: BMW 318i — [nakhon100, CC BY 2.0](https://commons.wikimedia.org/wiki/File:BMW_318i_(3133725159).jpg); BMW 320i — [M 93, attribution permission](https://commons.wikimedia.org/wiki/File:BMW_320i_(E90)_Facelift_front_20100410.jpg). See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Current implementation
 
@@ -92,7 +92,7 @@ The primary Cedia chassis example opens the independent illustrated parts naviga
 
 ## Contributing and testing
 
-Feedback, verified data corrections and pull requests are welcome. See [Contributing](CONTRIBUTING.md), [report a bug or suggest a correction](https://github.com/kakovkin21/auto54/issues/new/choose), and [Security policy](SECURITY.md).
+**Own a Japanese import?** [Try the free demo](https://kakovkin21.github.io/auto54/) and [share your experience](https://github.com/kakovkin21/auto54/issues/1). If AUTO54 is useful to you, consider starring the repository to follow its development. Feedback, verified data corrections and pull requests are welcome. See [Contributing](CONTRIBUTING.md), [report a bug or suggest a correction](https://github.com/kakovkin21/auto54/issues/new/choose), and [Security policy](SECURITY.md).
 
 Run the dependency-free automated catalog checks with Node.js 22 or later:
 
