@@ -68,6 +68,16 @@ Listing availability, prices and specifications may change or the original pages
 - Two local BMW thumbnail assets
 - Static web application, with no external runtime dependencies
 
+## Japanese vehicle directory and swap research
+
+Browse 18 Japanese marques and 554 curated model/nameplate entries, including JDM classics, kei cars, luxury/export marques and commercial vehicles. The directory is a discovery index, not complete generation-level EPC coverage. Manufacturer membership reference: [JAMA](https://www.jama.or.jp/english/about/profile.html).
+
+AUTO54 also aims to identify compatible OE replacements, supersessions and donor parts for swaps across models. Explore research scenarios for X100 + 1UZ-FE or 2JZ-GTE, Civic EK + K20A, and Skyline ER34 + RB26DETT. Each lists documented engine donor applications and systems requiring verification. These are not approved or verified conversions. See [interchange research](docs/interchange.md).
+
+## Licensed OEM integration (local backend)
+
+The optional Node.js backend implements the documented SoloCatalog VIN/FRAME and vehicle-specific parts-search API. It requires a separately obtained provider key and authorized access; the public static site does not contain a secret or a licensed database. Live authenticated validation and public backend deployment are pending. See [setup and acceptance checklist](docs/oem-integration.md).
+
 ## Run locally
 
 From the repository root:
