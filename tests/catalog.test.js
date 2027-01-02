@@ -87,3 +87,17 @@ test('German comparison retains both listing links and local image references', 
   assert.match(result, /assets\/bmw318\.webp/);
   assert.match(result, /assets\/bmw320\.webp/);
 });
+
+
+test('Japanese comparison includes real listing references, yen prices and condition caveat', () => {
+  const { get } = boot();
+  const result = get('#japanResults').innerHTML;
+  assert.match(result, /Toyota Mark II Tourer V/);
+  assert.match(result, /Toyota Chaser Tourer V/);
+  assert.match(result, /AU7407723382/);
+  assert.match(result, /AU7378470162/);
+  assert.match(result, /¥5,140,000/);
+  assert.match(result, /¥4,450,000/);
+  assert.match(result, /meter replaced/);
+  assert.match(result, /actual power unverified/);
+});
