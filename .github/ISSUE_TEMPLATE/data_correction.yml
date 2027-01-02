@@ -1,0 +1,24 @@
+name: Catalog feedback
+description: Suggest a verified vehicle or parts-data correction
+title: "[Catalog]: "
+body:
+  - type: input
+    id: scope
+    attributes:
+      label: Frame family and component
+      placeholder: CS2A — front axle
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction or missing information
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Authorized reference and verification date
+      description: Provide a source URL or reference, without copying proprietary content or personal identifiers.
+    validations:
+      required: true
