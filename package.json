@@ -5,7 +5,7 @@
   "description": "Independent global automotive catalog prototype",
   "license": "MIT",
   "scripts": {
-    "test": "node --check app.js && node --check catalog-visual.js && node --check vehicle-identification.js && node --check vehicle-research.js && node --check japanese-directory.js && node --check swap-plans.js && node --check catalog-expansion.js && node --check oem-client.js && node --check server/start.mjs && node --test tests/*.test.js tests/*.test.mjs",
+    "test": "node --check app.js && node --check catalog-visual.js && node --check vehicle-identification.js && node --check vehicle-research.js && node --check japanese-directory.js && node --check swap-plans.js && node --check catalog-expansion.js && node --check oem-client.js && node --check server/start.mjs && node --check interchange-compare.js && node --check interchange-client.js && node --test tests/*.test.js tests/*.test.mjs",
     "start": "node server/start.mjs"
   },
   "engines": {

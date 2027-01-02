@@ -44,3 +44,10 @@ test('nested replacements are not interpreted as independent confirmed parts',()
  const rows=normalizeParts({parts:[{oem:'TEST-001',name:'Fixture',supersessions:[{oem:'TEST-002',name:'Other fixture',fitmentStatus:'vin-confirmed'}]}]});
  assert.equal(rows.length,1);assert.equal(rows[0].status,'catalogue-candidate');
 });
+const {compare}=require('../interchange-compare.js');
+test('interchange comparison matches references without asserting fitment or stripping suffixes',()=>{
+ const a={parts:[{oem:' 001-ABC ',name:'Fixture',status:'vin-confirmed'},{oem:'001-ABC-B',name:'Different suffix'},{oem:'01-ABC',name:'Different leading zeros'}]};
+ const b={parts:[{oem:'001-abc',name:'Donor fixture'},{oem:'001ABC',name:'Punctuation differs'}]};
+ const result=compare(a,b);assert.equal(result.matches.length,1);assert.equal(result.matches[0].status,'identical-reference-candidate');assert.equal(result.recipientOnly.length,2);assert.equal(result.donorOnly.length,1);
+});
+test('empty part responses do not fabricate compatibility',()=>assert.deepEqual(compare({parts:[]},{parts:[]}),{matches:[],recipientOnly:[],donorOnly:[]}));

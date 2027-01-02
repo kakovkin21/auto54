@@ -7,7 +7,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const port=Number(process.env.PORT||8080),host='127.0.0.1';
 const provider=createProvider({key:process.env.SOLOCATALOG_API_KEY});
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
-const publicFiles=new Set(['index.html','app.js','style.css','catalog-visual.js','vehicle-identification.js','vehicle-research.js','japanese-directory.js','catalog-expansion.js','swap-plans.js','oem-client.js']);
+const publicFiles=new Set(['index.html','app.js','style.css','catalog-visual.js','vehicle-identification.js','vehicle-research.js','japanese-directory.js','catalog-expansion.js','swap-plans.js','oem-client.js','interchange-compare.js','interchange-client.js']);
 const send=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data))};
 async function readBody(req){let text='';for await(const chunk of req){text+=chunk;if(text.length>4096)throw Object.assign(new Error('Request too large.'),{status:413})}return JSON.parse(text)}
 const server=http.createServer(async(req,res)=>{

@@ -72,7 +72,7 @@ Listing availability, prices and specifications may change or the original pages
 
 Browse 18 Japanese marques and 554 curated model/nameplate entries, including JDM classics, kei cars, luxury/export marques and commercial vehicles. The directory is a discovery index, not complete generation-level EPC coverage. Manufacturer membership reference: [JAMA](https://www.jama.or.jp/english/about/profile.html).
 
-AUTO54 also aims to identify compatible OE replacements, supersessions and donor parts for swaps across models. Explore research scenarios for X100 + 1UZ-FE or 2JZ-GTE, Civic EK + K20A, and Skyline ER34 + RB26DETT. Each lists documented engine donor applications and systems requiring verification. These are not approved or verified conversions. See [interchange research](docs/interchange.md).
+AUTO54 also aims to identify compatible OE replacements, supersessions and donor parts for swaps across models. Explore research scenarios for X100 + 1UZ-FE or 2JZ-GTE, Civic EK + K20A, and Skyline ER34 + RB26DETT. Each lists documented engine donor applications and systems requiring verification. These are not approved or verified conversions. The local OEM backend also supports a recipient/donor two-identifier comparison: it reports identical-reference candidates and unmatched returned parts without asserting unproven interchange. See [interchange research](docs/interchange.md).
 
 ## Licensed OEM integration (local backend)
 
