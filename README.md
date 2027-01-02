@@ -1,12 +1,12 @@
 # AUTO54 — Global Automotive Parts Catalog
 
-**Independent open-source automotive catalog based in Berlin, Germany, with a Japanese-car-first focus.** Designed for enthusiasts and owners of uncommon Japanese imports, especially in Germany, the United States and Mexico, with worldwide coverage as the long-term goal.
+**Independent open-source automotive catalog based in Berlin, Germany, with a Japanese-car-first focus.** Designed for enthusiasts and owners of uncommon Japanese imports, especially in Germany, the United States, Mexico, the United Kingdom, Canada, France, Poland, the Netherlands and beyond, with worldwide coverage as the long-term goal.
 
 [Open interactive demo](https://kakovkin21.github.io/auto54/) · [Catalog documentation](docs/catalog.md)
 
 ## Project positioning
 
-AUTO54 is an early-stage open-source project, not a reseller or an affiliated catalog service. Its goal is to help owners of Japanese vehicles whose local aftermarket catalogs may not recognize Japanese chassis numbers, unusual trims or regional model variants. The initial target communities are Germany, the United States and Mexico; the project remains open to all markets. English is the initial interface language; Chinese, German, French, Polish, Spanish and additional languages are planned.
+AUTO54 is an early-stage open-source project, not a reseller or an affiliated catalog service. Its goal is to help owners of Japanese vehicles whose local aftermarket catalogs may not recognize Japanese chassis numbers, unusual trims or regional model variants. The initial target communities are Germany, the United States, Mexico, the United Kingdom, Canada, France, Poland, the Netherlands and beyond; the project remains open to all markets. English is the initial interface language; Chinese, German, French, Polish, Spanish and additional languages are planned.
 
 ## Primary catalog demonstration — Mitsubishi Lancer Cedia
 
