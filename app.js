@@ -21,7 +21,7 @@ const vinStatus=document.querySelector('#vinStatus');
 const lancerDemo=document.querySelector('#lancerDemo');
 const wmiMap={WVW:'Volkswagen',WVG:'Volkswagen',JHM:'Honda',JTD:'Toyota',JTDB:'Toyota',JMB:'Mitsubishi',JH4:'Acura',KMH:'Hyundai',KNA:'Kia',WDB:'Mercedes-Benz',WBA:'BMW','1HG':'Honda','1N4':'Nissan','2T1':'Toyota'};
 function normalizeVin(value){return value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,17)}
-vinInput.addEventListener('input',()=>{vinInput.value=vinInput.value.toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);vinStatus.textContent=`${vinInput.value.length} characters`});
+vinInput.addEventListener('input',()=>{vinInput.value=vinInput.value.toUpperCase();vinStatus.textContent=`${vinInput.value.length} characters`});
 lancerDemo.onclick=()=>{vinInput.value='CS2A-3009578';document.querySelector('#market').value='Japan';document.querySelector('#category').value='All parts';vinStatus.textContent='Real Lancer Cedia chassis-number example loaded';vinStatus.style.color='#64748b';document.querySelector('#vinSearch').click()};
 document.querySelector('#vinSearch').onclick=()=>{
  const vin=vinInput.value.toUpperCase().replace(/[^A-Z0-9-]/g,''); vinInput.value=vin;

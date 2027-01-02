@@ -62,7 +62,7 @@ Listing availability, prices and specifications may change or the original pages
 ## Current implementation
 
 - English responsive browser interface
-- VIN format and Japanese frame-number checks
+- VIN format and US check-digit checks, optional NHTSA vPIC online decoding, and Japanese frame-family references
 - Mitsubishi frame-family catalog, variant matrix and component groups
 - Local demonstration listings, German-market comparison and Japanese JZX100 comparison
 - Two local BMW thumbnail assets
@@ -87,10 +87,14 @@ Open http://localhost:8080/ in a browser.
 5. Regional search, monitoring and notifications.
 6. Multilingual interface.
 
-**Status:** transparent UI MVP. No complete electronic parts catalog (EPC), exact VIN decoding, real-time monitoring or live listing integration is claimed. Catalog samples must not be used alone to order parts.
-## Illustrated parts catalog
+**Status:** transparent UI MVP. No complete electronic parts catalog (EPC), universal VIN decoding, exact OEM fitment, real-time monitoring or live listing integration is claimed. Catalog samples must not be used alone to order parts.
+## Photo-based parts catalog and vehicle identification
 
-The primary Cedia chassis example opens the independent illustrated parts navigator. Eleven system groups, selectable component diagrams, name/OEM filtering, frame selection and OEM copying demonstrate the intended EPC workflow. The drawings are original simplified navigation illustrations, not factory exploded views; exact compatibility and missing OEM numbers require a licensed catalog integration. The representative CS5A vehicle photo (not the individual CS2A chassis) is by DY5W-sport, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mitsubishi_CS5A_Lancer-Cedia_1800_SE-R_0712.JPG), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); resized and converted to WebP under the same license.
+The primary Cedia chassis example opens eleven system groups with real, openly licensed component photographs, selectable cards, a search across all groups, name/OEM filtering, clickable OEM lookups and reference copying. The photographs depict component types, not confirmed individual OEM items. Missing photos are explicitly marked. See [third-party notices](THIRD_PARTY_NOTICES.md).
+
+Ten CS2A brake and front-axle candidate references are linked to an independent example catalog and individual number searches. That example is not the individual demo car: production date, grade, engine, gearbox and supersessions still require checking. Legacy unverified references are labeled separately.
+
+VIN checks run locally. The optional [NHTSA vPIC API](https://vpic.nhtsa.dot.gov/api/) decodes a 17-character VIN when the user explicitly requests it; only supplied source fields are displayed. It primarily covers US-market vehicles and is not an EPC. The JDM frame-family index includes additional Toyota, Nissan and Honda models, with manufacturer references and component search links that omit individual serial numbers. See [catalog documentation](docs/catalog.md).
 
 ## Contributing and testing
 

@@ -31,20 +31,23 @@ function boot() {
   get('#vin').value = 'CS2A-3009578';
   get('#market').value = 'Japan';
   get('#category').value = 'All parts';
-  const context = vm.createContext({ document, console });
+  const context = vm.createContext({ document, console, URL, AbortController, setTimeout, clearTimeout, fetch: async()=>{ throw new Error('test network disabled'); } });
   vm.runInContext(source('app.js'), context);
   vm.runInContext(source('catalog-visual.js'), context);
+  vm.runInContext(source('vehicle-identification.js'), context);
+  vm.runInContext(source('vehicle-research.js'), context);
   return { get, run: code => vm.runInContext(code, context) };
 }
 
-test('real chassis example opens the illustrated catalog', () => {
+test('real chassis example opens the photo catalog', () => {
   const { get } = boot();
   get('#vinSearch').click();
   assert.match(get('#vinStatus').textContent, /CS2A family match/);
   assert.match(get('#vinResults').innerHTML, /Mitsubishi Lancer Cedia/);
   assert.equal(get('#vehicleCatalog').hidden, false);
   assert.equal(get('#frameList').children.length, 10);
-  assert.match(get('#partDiagram').innerHTML, /<svg/);
+  assert.match(get('#partDiagram').innerHTML, /assets\/parts\/bearing.png/);
+  assert.doesNotMatch(get('#partDiagram').innerHTML, /<svg/);
 });
 
 test('frame selector and OEM references respect selected frame', () => {
@@ -100,4 +103,57 @@ test('Japanese comparison includes real listing references, yen prices and condi
   assert.match(result, /¥4,450,000/);
   assert.match(result, /meter replaced/);
   assert.match(result, /actual power unverified/);
+});
+
+test('new VIN UI does not show the Mitsubishi catalog or send a request on format check', () => {
+  const { get } = boot();
+  get('#vin').value = '1HGCM82633A004352';
+  get('#vinSearch').click();
+  assert.equal(get('#vehicleCatalog').hidden, true);
+  assert.match(get('#vinResults').innerHTML, /Decode with NHTSA/);
+  assert.match(get('#vinResults').innerHTML, /Matches US check-digit formula/);
+  assert.doesNotMatch(get('#vinResults').innerHTML, /Lancer Cedia/);
+});
+
+test('Japanese manufacturer frame references are clickable and no EPC is inferred', () => {
+  const { get } = boot();
+  get('#vin').value = ' jzx100-1234567 ';
+  get('#vinSearch').click();
+  assert.equal(get('#vehicleCatalog').hidden, true);
+  assert.match(get('#vinResults').innerHTML, /Mark II \/ Chaser/);
+  assert.match(get('#vinResults').innerHTML, /toyota-global.com/);
+  assert.doesNotMatch(get('#vinResults').innerHTML, /1234567/);
+  assert.match(get('#vinResults').innerHTML, /not the exact individual vehicle/);
+});
+
+test('selected part has clickable search links with no full chassis identifier', () => {
+  const { get, run } = boot();
+  run("showFrame('CS2A'); showParts('front')");
+  assert.match(get('#partDetail').innerHTML, /google.com\/search/);
+  assert.match(get('#partDetail').innerHTML, /MU140067/);
+  assert.doesNotMatch(get('#partDetail').innerHTML, /3009578/);
+  run("showFrame('CS5A')");
+  assert.doesNotMatch(get('#partDetail').innerHTML, /MU140067/);
+});
+
+test('global part search finds OEM across systems and excludes mismatched frame', () => {
+  const { get, run } = boot();
+  run("showFrame('CS2A')");
+  get('#allPartSearch').value = 'MR449770';
+  get('#allPartSearch').oninput();
+  assert.match(get('#allPartResults').innerHTML, /Front brake disc/);
+  run("showFrame('CS5A')");
+  assert.match(get('#allPartResults').innerHTML, /No matches/);
+  get('#allPartSearch').value = 'oil filter';
+  get('#allPartSearch').oninput();
+  assert.match(get('#allPartResults').innerHTML, /Engine oil filter/);
+});
+
+test('photo details show source links and independently sourced candidate status', () => {
+  const { get, run } = boot();
+  run("showFrame('CS2A'); showParts('front'); selectPart(1)");
+  assert.match(get('#partDetail').innerHTML, /Kugellager1_hg.jpg/);
+  assert.match(get('#partDetail').innerHTML, /partsouq.com\/en\/search\/all\?q=MR403500/);
+  assert.match(get('#partDetail').innerHTML, /exact fitment unverified/);
+  assert.match(get('#partDetail').innerHTML, /Representative only/);
 });
