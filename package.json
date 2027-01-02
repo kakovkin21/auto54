@@ -1,0 +1,13 @@
+{
+  "name": "auto54",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent global automotive catalog prototype",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --check app.js && node --check catalog-visual.js && node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
