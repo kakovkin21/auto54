@@ -28,6 +28,24 @@ Catalog groups: engine, engine internals, transmission, power train, front axle 
 
 Sample OEM references are not confirmed fitment for the individual vehicle. Missing reference numbers are explicitly marked **Pending**, rather than invented. See [catalog documentation](docs/catalog.md) for coverage and verification limits.
 
+## Japan market demonstration
+
+Compare two Japanese domestic market Toyota JZX100 models using public Carsensor listing snapshots retrieved 2 January 2027.
+
+| Specification | Toyota Mark II Tourer V | Toyota Chaser Tourer V |
+|---|---|---|
+| Year of first registration | 1998 | 1996 |
+| Factory engine | 1JZ-GTE · 2.5 L turbo | 1JZ-GTE · 2.5 L turbo |
+| Factory rated output | 280 PS | 280 PS |
+| Listed transmission | 5-speed manual | 5-speed manual |
+| Listed mileage | 107,000 km | 188,000 km; odometer replaced |
+| Location | Ibaraki | Hokkaido |
+| Listed domestic total price | ¥5,140,000 | ¥4,450,000 |
+| Listing | [Carsensor Mark II](https://www.carsensor.net/usedcar/detail/AU7407723382/index.html) | [Carsensor Chaser](https://www.carsensor.net/usedcar/detail/AU7378470162/index.html) |
+| Factory specs | [Catalog reference](https://www.carsensor.net/catalog/toyota/mark2/F003/M003G009/) | [Catalog reference](https://www.carsensor.net/catalog/toyota/chaser/F003/M002G001/) |
+
+Both cars have reported repair history and modifications; individual measured power is unknown. Listing pages contain the original photos. Prices and availability may change; these are Japanese domestic listing totals, not export costs. No live marketplace feed is connected.
+
 ## Germany market demonstration
 
 A model-comparison interface for German listings. The images below are local repository assets linked to the previously selected listing references.
@@ -44,7 +62,7 @@ Listing availability, prices and specifications may change or the original pages
 - English responsive browser interface
 - VIN format and Japanese frame-number checks
 - Mitsubishi frame-family catalog, variant matrix and component groups
-- Local demonstration listings and German-market comparison
+- Local demonstration listings, German-market comparison and Japanese JZX100 comparison
 - Two local BMW thumbnail assets
 - Static web application, with no external runtime dependencies
 
@@ -63,7 +81,7 @@ Open http://localhost:8080/ in a browser.
 1. Authorized vehicle-identification and OEM data integrations, with provenance and fitment validation.
 2. Broader coverage for Japanese, German, American and other markets.
 3. Supplier availability, prices and compatibility comparison.
-4. German-market and international listing integrations using permitted feeds or APIs.
+4. Japanese, German and international listing integrations using permitted feeds or APIs.
 5. Regional search, monitoring and notifications.
 6. Multilingual interface.
 
