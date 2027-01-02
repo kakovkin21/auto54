@@ -83,3 +83,21 @@ function showGermanComparison(){
 germanySearch.onclick=showGermanComparison;
 showGermanComparison();
 compareBmw.onclick=showGermanComparison;
+
+
+// Japan-market listing snapshots. Factory data is separate from listed vehicle condition.
+const japanDemo=[
+ {model:'Toyota Mark II Tourer V',short:'Mark II',frame:'JZX100',year:'1998',engine:'1JZ-GTE · 2,491 cc turbo',power:'280 PS (factory)',gearbox:'5-speed manual',drive:'RWD',steering:'Right-hand drive',mileage:'107,000 km (listed)',history:'Repair history reported',location:'Ibaraki, Japan',price:5140000,bodyPrice:5001000,url:'https://www.carsensor.net/usedcar/detail/AU7407723382/index.html',catalogUrl:'https://www.carsensor.net/catalog/toyota/mark2/F003/M003G009/',condition:'Modified; actual power unverified'},
+ {model:'Toyota Chaser Tourer V',short:'Chaser',frame:'JZX100',year:'1996',engine:'1JZ-GTE · 2,491 cc turbo',power:'280 PS (factory)',gearbox:'5-speed manual',drive:'RWD',steering:'Right-hand drive',mileage:'188,000 km (meter replaced)',history:'Repair history reported',location:'Hokkaido, Japan',price:4450000,bodyPrice:4300000,url:'https://www.carsensor.net/usedcar/detail/AU7378470162/index.html',catalogUrl:'https://www.carsensor.net/catalog/toyota/chaser/F003/M002G001/',condition:'Modified; actual power unverified'}
+];
+const yen = amount => '¥'+amount.toLocaleString('en-US');
+function showJapanComparison(){
+ const results=document.querySelector('#japanResults');
+ const rows=[['Model / grade','model'],['Frame family','frame'],['First registration year','year'],['Engine (catalog reference)','engine'],['Rated power (factory)','power'],['Gearbox (listing)','gearbox'],['Drive','drive'],['Steering','steering'],['Mileage (listing)','mileage'],['Repair history','history'],['Location','location'],['Vehicle price','bodyPrice'],['Listed total price','price']];
+ const cells=rows.map(([label,key])=>`<div class="compare-row"><span>${label}</span>${japanDemo.map(x=>`<span>${typeof x[key]==='number'?yen(x[key]):x[key]}</span>`).join('')}</div>`).join('');
+ const listingCards=japanDemo.map(x=>`<article><strong>${x.model}</strong><span>${x.year} · ${x.location}</span><b>${yen(x.price)}</b><small>Carsensor listing snapshot · ${x.condition}</small><a class="demo-button" href="${x.url}" target="_blank" rel="noopener noreferrer">Open listing and photos ↗</a><a href="${x.catalogUrl}" target="_blank" rel="noopener noreferrer">Factory specification reference ↗</a></article>`).join('');
+ results.hidden=false;
+ results.innerHTML=`<div class="compare-head"><div><span class="summary-label">JAPAN MARKET · JDM</span><strong>Mark II vs Chaser JZX100</strong><span>Listing snapshots retrieved 2 January 2027 · prices and availability may change</span></div></div><div class="compare-table"><div class="compare-row head"><span>Specification</span><span>Mark II</span><span>Chaser</span></div>${cells}</div><div class="listing-mini">${listingCards}</div><p class="catalog-note">Both examples are modified cars. Factory output is not the measured output of either car. Total prices are domestic Japanese listing prices; shipping, import duties, taxes and registration abroad are not included. Verify condition and availability with the seller.</p>`;
+}
+document.querySelector('#compareJapan').onclick=showJapanComparison;
+showJapanComparison();
