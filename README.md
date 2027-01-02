@@ -1,12 +1,12 @@
 # AUTO54 — Global Automotive Parts Catalog
 
-**Independent automotive catalog and vehicle research project based in Berlin, Germany.** Designed for worldwide coverage: vehicle identification, parts research and regional listing comparison in one interface.
+**Independent open-source automotive catalog based in Berlin, Germany, with a Japanese-car-first focus.** Designed for enthusiasts and owners of uncommon Japanese imports, especially in Germany, the United States and Mexico, with worldwide coverage as the long-term goal.
 
 [Open interactive demo](https://kakovkin21.github.io/auto54/) · [Catalog documentation](docs/catalog.md)
 
 ## Project positioning
 
-AUTO54 is an early-stage open-source project, not a reseller or an affiliated catalog service. Its goal is to make vehicle and parts research accessible across Japanese, European and other markets. English is the initial interface language; Chinese, German, French, Polish and additional languages are planned.
+AUTO54 is an early-stage open-source project, not a reseller or an affiliated catalog service. Its goal is to help owners of Japanese vehicles whose local aftermarket catalogs may not recognize Japanese chassis numbers, unusual trims or regional model variants. The initial target communities are Germany, the United States and Mexico; the project remains open to all markets. English is the initial interface language; Chinese, German, French, Polish, Spanish and additional languages are planned.
 
 ## Primary catalog demonstration — Mitsubishi Lancer Cedia
 
@@ -71,3 +71,19 @@ Open http://localhost:8080/ in a browser.
 ## Illustrated parts catalog
 
 The primary Cedia chassis example opens the independent illustrated parts navigator. Eleven system groups, selectable component diagrams, name/OEM filtering, frame selection and OEM copying demonstrate the intended EPC workflow. The drawings are original simplified navigation illustrations, not factory exploded views; exact compatibility and missing OEM numbers require a licensed catalog integration. The representative CS5A vehicle photo (not the individual CS2A chassis) is by DY5W-sport, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mitsubishi_CS5A_Lancer-Cedia_1800_SE-R_0712.JPG), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); resized and converted to WebP under the same license.
+
+## Contributing and testing
+
+Feedback, verified data corrections and pull requests are welcome. See [Contributing](CONTRIBUTING.md), [report a bug or suggest a correction](https://github.com/kakovkin21/auto54/issues/new/choose), and [Security policy](SECURITY.md).
+
+Run the dependency-free automated catalog checks with Node.js 22 or later:
+
+```bash
+npm test
+```
+
+The tests exercise the local application logic using a DOM test double; they do not claim live listing validation or end-to-end browser coverage.
+
+## License
+
+Original source code and documentation are licensed under [MIT](LICENSE). Third-party photographs and other third-party materials are excluded; see [Third-party notices](THIRD_PARTY_NOTICES.md) for attribution and rights information. This project is early-stage and welcomes real-world testing and feedback.
