@@ -28,7 +28,7 @@ function boot() {
     createElement: element
   };
   get('#sort').value = 'Newest first';
-  get('#vin').value = 'CS2A-3009578';
+  get('#vin').value = 'CS2A0009577';
   get('#market').value = 'Japan';
   get('#category').value = 'All parts';
   const context = vm.createContext({ document, console, URL, AbortController, setTimeout, clearTimeout, fetch: async()=>{ throw new Error('test network disabled'); } });
