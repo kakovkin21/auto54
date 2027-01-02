@@ -2,7 +2,9 @@
 
 **Independent open-source automotive catalog based in Berlin, Germany, with a Japanese-car-first focus.** Designed for enthusiasts and owners of uncommon Japanese imports, especially in Germany, the United States, Mexico, the United Kingdom, Canada, France, Poland, the Netherlands and beyond, with worldwide coverage as the long-term goal.
 
-[Open interactive demo](https://kakovkin21.github.io/auto54/) · [Catalog documentation](docs/catalog.md)
+[Open interactive demo](https://kakovkin21.github.io/auto54/) · [Join the community](https://github.com/kakovkin21/auto54/discussions/5) · [Catalog documentation](docs/catalog.md)
+
+**Help build AUTO54:** [Beginner-friendly issues](https://github.com/kakovkin21/auto54/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [Share your Japanese import parts-search needs](https://github.com/kakovkin21/auto54/issues/3).
 
 ## Project positioning
 
